@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fisika Interaktif - Besaran & Alat Ukur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+      min-height: 100vh;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .floating-btn {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .floating-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Tab styles */
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .tab-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px 8px 0 0;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .tab-button.active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .instrument-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #93c5fd;
+    }
+    
+    .category-title {
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    
+    .physics-img {
+      width: 100%;
+      border-radius: 8px;
+      margin: 15px 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .table-besaran {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .table-besaran th, .table-besaran td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .table-besaran th {
+      background-color: rgba(30, 58, 138, 0.5);
+      color: white;
+    }
+    
+    .table-besaran tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+  <div class="container mx-auto px-4 py-8 max-w-6xl">
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold mb-3"><i class="fas fa-atom mr-3"></i>Besaran dalam Fisika & Alat Ukurnya</h1>
+      <p class="text-lg opacity-90">Mempelajari konsep besaran fisika, satuan, dimensi, dan alat ukur yang digunakan</p>
+    </header>
+
+    <!-- Menu Utama -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-5 mb-10">
+      <button onclick="showPage('besaran')" class="card p-4 text-center hover:scale-105 transition-transform">
+        <i class="fas fa-ruler-combined text-3xl mb-2"></i>
+        <h2 class="text-lg font-semibold">Konsep Besaran</h2>
+      </button>
+      
+      <button onclick="showPage('materi')" class="card p-4 text-center hover:scale-105 transition-transform">
+        <i class="fas fa-tools text-3xl mb-2"></i>
+        <h2 class="text-lg font-semibold">Alat Ukur</h2>
+      </button>
+      
+      <button onclick="showPage('penggunaan')" class="card p-4 text-center hover:scale-105 transition-transform">
+        <i class="fas fa-clipboard-list text-3xl mb-2"></i>
+        <h2 class="text-lg font-semibold">Cara Penggunaan</h2>
+      </button>
+      
+      <button onclick="showPage('visual')" class="card p-4 text-center hover:scale-105 transition-transform">
+        <i class="fas fa-images text-3xl mb-2"></i>
+        <h2 class="text-lg font-semibold">Galeri Fisika</h2>
+      </button>
+      
+      <button onclick="showPage('tips')" class="card p-4 text-center hover:scale-105 transition-transform">
+        <i class="fas fa-lightbulb text-3xl mb-2"></i>
+        <h2 class="text-lg font-semibold">Tips & Trik</h2>
+      </button>
+    </div>
+
+    <!-- Konten -->
+    <div class="card p-6 mb-8">
+      <!-- Materi Besaran -->
+      <section id="besaran" class="">
+        <h2 class="text-2xl font-bold mb-5 flex items-center"><i class="fas fa-ruler-combined mr-3"></i>Konsep Besaran dalam Fisika</h2>
+        
+        <div class="bg-blue-900/30 p-5 rounded-xl mb-6">
+          <h3 class="text-xl font-semibold mb-3 category-title">Apa itu Besaran Fisika?</h3>
+          <p class="mb-4">Besaran dalam fisika adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka. Besaran fisika memiliki nilai dan satuan. Contoh besaran antara lain panjang, massa, waktu, suhu, dan kuat arus listrik.</p>
+          
+          <div class="flex flex-col md:flex-row gap-4 items-center">
+            <div class="md:w-2/3">
+              <p>Besaran fisika dibedakan menjadi dua jenis utama:</p>
+              <ul class="list-disc ml-5 mt-2 space-y-2">
+                <li><strong>Besaran Pokok</strong>: Besaran yang satuannya didefinisikan sendiri dan tidak tergantung pada besaran lain</li>
+                <li><strong>Besaran Turunan</strong>: Besaran yang diturunkan dari besaran pokok</li>
+              </ul>
+            </div>
+            <div class="md:w-1/3 flex justify-center">
+              <img src="https://sketch.metademolab.com/api/embed?sketch=physics-measurement" alt="Ilustrasi Pengukuran Fisika" class="physics-img">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap mb-5 gap-2">
+          <button class="tab-button active" onclick="changeTab('pokok')">Besaran Pokok</button>
+          <button class="tab-button" onclick="changeTab('turunan')">Besaran Turunan</button>
+          <button class="tab-button" onclick="changeTab('dimensi')">Dimensi Besaran</button>
+          <button class="tab-button" onclick="changeTab('satuan')">Sistem Satuan</button>
+        </div>
+        
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="pokok">
+          <h3 class="text-xl font-semibold mb-3 category-title">Besaran Pokok</h3>
+          <p class="mb-4">Besaran pokok adalah besaran yang satuannya telah didefinisikan terlebih dahulu dan tidak tergantung pada besaran lain. Terdapat 7 besaran pokok dalam Sistem Internasional (SI):</p>
+          
+          <table class="table-besaran">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Besaran</th>
+                <th>Satuan (SI)</th>
+                <th>Simbol Satuan</th>
+                <th>Alat Ukur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Panjang</td>
+                <td>Meter</td>
+                <td>m</td>
+                <td>Mistar, jangka sorong, mikrometer</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Massa</td>
+                <td>Kilogram</td>
+                <td>kg</td>
+                <td>Neraca, timbangan</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Waktu</td>
+                <td>Sekon</td>
+                <td>s</td>
+                <td>Stopwatch, jam atom</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Suhu</td>
+                <td>Kelvin</td>
+                <td>K</td>
+                <td>Termometer</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Kuat Arus Listrik</td>
+                <td>Ampere</td>
+                <td>A</td>
+                <td>Amperemeter</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Intensitas Cahaya</td>
+                <td>Candela</td>
+                <td>cd</td>
+                <td>Light meter</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Jumlah Zat</td>
+                <td>Mol</td>
+                <td>mol</td>
+                <td>Neraca analitis</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <h4 class="font-semibold mb-2">Definisi Meter</h4>
+              <p>Meter didefinisikan sebagai jarak yang ditempuh cahaya dalam ruang hampa selama 1/299.792.458 sekon.</p>
+              <img src="https://sketch.metademolab.com/api/embed?sketch=light-speed" alt="Kecepatan Cahaya" class="physics-img mt-3">
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <h4 class="font-semibold mb-2">Definisi Kilogram</h4>
+              <p>Kilogram didefinisikan berdasarkan konstanta Planck, dengan nilai h = 6,62607015 × 10⁻³⁴ J⋅s.</p>
+              <img src="https://sketch.metademolab.com/api/embed?sketch=kilogram-standard" alt="Standar Kilogram" class="physics-img mt-3">
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="turunan">
+          <h3 class="text-xl font-semibold mb-3 category-title">Besaran Turunan</h3>
+          <p class="mb-4">Besaran turunan adalah besaran yang diturunkan dari satu atau lebih besaran pokok. Contoh besaran turunan antara lain:</p>
+          
+          <table class="table-besaran">
+            <thead>
+              <tr>
+                <th>Besaran Turunan</th>
+                <th>Rumus</th>
+                <th>Satuan SI</th>
+                <th>Dimensi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Luas</td>
+                <td>panjang × lebar</td>
+                <td>m²</td>
+                <td>[L]²</td>
+              </tr>
+              <tr>
+                <td>Volume</td>
+                <td>panjang × lebar × tinggi</td>
+                <td>m³</td>
+                <td>[L]³</td>
+              </tr>
+              <tr>
+                <td>Kecepatan</td>
+                <td>perpindahan / waktu</td>
+                <td>m/s</td>
+                <td>[L][T]⁻¹</td>
+              </tr>
+              <tr>
+                <td>Percepatan</td>
+                <td>kecepatan / waktu</td>
+                <td>m/s²</td>
+                <td>[L][T]⁻²</td>
+              </tr>
+              <tr>
+                <td>Gaya</td>
+                <td>massa × percepatan</td>
+                <td>kg⋅m/s² (Newton)</td>
+                <td>[M][L][T]⁻²</td>
+              </tr>
+              <tr>
+                <td>Usaha</td>
+                <td>gaya × perpindahan</td>
+                <td>kg⋅m²/s² (Joule)</td>
+                <td>[M][L]²[T]⁻²</td>
+              </tr>
+              <tr>
+                <td>Daya</td>
+                <td>usaha / waktu</td>
+                <td>kg⋅m²/s³ (Watt)</td>
+                <td>[M][L]²[T]⁻³</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <h4 class="font-semibold mb-2">Contoh Perhitungan Besaran Turunan</h4>
+              <p>Untuk menghitung volume kubus dengan sisi 2 m:</p>
+              <p class="bg-gray-800 p-3 rounded mt-2">Volume = s × s × s = 2 m × 2 m × 2 m = 8 m³</p>
+              <img src="https://sketch.metademolab.com/api/embed?sketch=cube-volume" alt="Volume Kubus" class="physics-img mt-3">
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <h4 class="font-semibold mb-2">Kecepatan Rata-rata</h4>
+              <p>Jika sebuah mobil menempuh jarak 100 meter dalam waktu 5 sekon:</p>
+              <p class="bg-gray-800 p-3 rounded mt-2">Kecepatan = jarak / waktu = 100 m / 5 s = 20 m/s</p>
+              <img src="https://sketch.metademolab.com/api/embed?sketch=speed-calculation" alt="Perhitungan Kecepatan" class="physics-img mt-3">
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="dimensi">
+          <h3 class="text-xl font-semibold mb-3 category-title">Dimensi Besaran</h3>
+          <p class="mb-4">Dimensi besaran adalah cara menyatakan suatu besaran turunan dalam besaran-besaran pokok. Dimensi membantu dalam analisis kesamaan fisika dan memeriksa kebenaran persamaan fisika.</p>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl mb-6">
+            <h4 class="font-semibold mb-3">Simbol Dimensi Besaran Pokok</h4>
+            <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <li class="bg-purple-800/50 p-3 rounded">Panjang → [L]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Massa → [M]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Waktu → [T]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Suhu → [θ]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Arus Listrik → [I]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Intensitas Cahaya → [J]</li>
+              <li class="bg-purple-800/50 p-3 rounded">Jumlah Zat → [N]</li>
+            </ul>
+          </div>
+          
+          <h4 class="font-semibold mb-3">Contoh Dimensi Besaran Turunan</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Luas</strong> = panjang × lebar</p>
+              <p class="mt-2">Dimensi: [L] × [L] = [L]²</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Volume</strong> = panjang × lebar × tinggi</p>
+              <p class="mt-2">Dimensi: [L] × [L] × [L] = [L]³</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Kecepatan</strong> = perpindahan / waktu</p>
+              <p class="mt-2">Dimensi: [L] / [T] = [L][T]⁻¹</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Percepatan</strong> = kecepatan / waktu</p>
+              <p class="mt-2">Dimensi: [L][T]⁻¹ / [T] = [L][T]⁻²</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Gaya</strong> = massa × percepatan</p>
+              <p class="mt-2">Dimensi: [M] × [L][T]⁻² = [M][L][T]⁻²</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <p><strong>Usaha</strong> = gaya × perpindahan</p>
+              <p class="mt-2">Dimensi: [M][L][T]⁻² × [L] = [M][L]²[T]⁻²</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 bg-blue-900/30 p-5 rounded-xl">
+            <h4 class="font-semibold mb-3">Penerapan Analisis Dimensi</h4>
+            <p>Analisis dimensi dapat digunakan untuk:</p>
+            <ul class="list-disc ml-5 mt-2 space-y-2">
+              <li>Memeriksa kebenaran persamaan fisika</li>
+              <li>Menurunkan persamaan fisika</li>
+              <li>Mengonversi satuan dari satu sistem ke sistem lain</li>
+              <li>Memperkirakan bentuk persamaan yang menghubungkan besaran-besaran fisika</li>
+            </ul>
+            <img src="https://sketch.metademolab.com/api/embed?sketch=dimension-analysis" alt="Analisis Dimensi" class="physics-img mt-3">
+          </div>
+        </div>
+        
+        <div class="tab-content" id="satuan">
+          <h3 class="text-xl font-semibold mb-3 category-title">Sistem Satuan</h3>
+          <p class="mb-4">Sistem satuan adalah kumpulan satuan yang digunakan untuk mengukur besaran-besaran fisika. Sistem satuan internasional (SI) adalah sistem satuan yang paling banyak digunakan di seluruh dunia.</p>
+          
+          <div class="bg-yellow-700/30 p-5 rounded-xl mb-6">
+            <h4 class="font-semibold mb-3">Sejarah Sistem Satuan</h4>
+            <p>Sistem metrik pertama kali diperkenalkan di Prancis pada tahun 1799. Sistem Internasional (SI) kemudian dikembangkan dan diadopsi secara internasional pada tahun 1960.</p>
+            <img src="https://sketch.metademolab.com/api/embed?sketch=metric-system" alt="Sistem Metrik" class="physics-img mt-3">
+          </div>
+          
+          <h4 class="font-semibold mb-3">Keuntungan Sistem SI</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <i class="fas fa-globe-americas text-2xl mb-2"></i>
+              <h5 class="font-semibold">Standar Internasional</h5>
+              <p>Digunakan secara universal dalam ilmu pengetahuan dan teknologi</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <i class="fas fa-link text-2xl mb-2"></i>
+              <h5 class="font-semibold">Keterkaitan Logis</h5>
+              <p>Satuan-satuannya saling berkaitan melalui faktor 10</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <i class="fas fa-exchange-alt text-2xl mb-2"></i>
+              <h5 class="font-semibold">Mudah Dikonversi</h5>
+              <p>Menggunakan prefiks yang memudahkan konversi satuan</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <i class="fas fa-certificate text-2xl mb-2"></i>
+              <h5 class="font-semibold">Presisi Tinggi</h5>
+              <p>Didefinisikan berdasarkan konstanta fisika fundamental</p>
+            </div>
+          </div>
+          
+          <h4 class="font-semibold mb-3">Prefiks dalam Sistem SI</h4>
+          <div class="overflow-x-auto">
+            <table class="table-besaran">
+              <thead>
+                <tr>
+                  <th>Prefiks</th>
+                  <th>Simbol</th>
+                  <th>Faktor</th>
+                  <th>Contoh Penggunaan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>tera</td>
+                  <td>T</td>
+                  <td>10¹²</td>
+                  <td>TB (terabyte)</td>
+                </tr>
+                <tr>
+                  <td>giga</td>
+                  <td>G</td>
+                  <td>10⁹</td>
+                  <td>GHz (gigahertz)</td>
+                </tr>
+                <tr>
+                  <td>mega</td>
+                  <td>M</td>
+                  <td>10⁶</td>
+                  <td>MPa (megapascal)</td>
+                </tr>
+                <tr>
+                  <td>kilo</td>
+                  <td>k</td>
+                  <td>10³</td>
+                  <td>kg (kilogram)</td>
+                </tr>
+                <tr>
+                  <td>centi</td>
+                  <td>c</td>
+                  <td>10⁻²</td>
+                  <td>cm (centimeter)</td>
+                </tr>
+                <tr>
+                  <td>milli</td>
+                  <td>m</td>
+                  <td>10⁻³</td>
+                  <td>mm (milimeter)</td>
+                </tr>
+                <tr>
+                  <td>micro</td>
+                  <td>μ</td>
+                  <td>10⁻⁶</td>
+                  <td>μm (mikrometer)</td>
+                </tr>
+                <tr>
+                  <td>nano</td>
+                  <td>n</td>
+                  <td>10⁻⁹</td>
+                  <td>nm (nanometer)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="mt-6 bg-blue-900/30 p-5 rounded-xl">
+            <h4 class="font-semibold mb-3">Konversi Satuan</h4>
+            <p>Konversi satuan penting untuk memastikan keseragaman pengukuran. Contoh konversi satuan panjang:</p>
+            <p class="bg-gray-800 p-3 rounded mt-2">1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm</p>
+            <img src="https://sketch.metademolab.com/api/embed?sketch=unit-conversion" alt="Konversi Satuan" class="physics-img mt-3">
+          </div>
+        </div>
+      </section>
+
+      <!-- Materi Alat Ukur (existing content) -->
+      <section id="materi" class="hidden">
+        <!-- Existing alat ukur content remains the same -->
+        <h2 class="text-2xl font-bold mb-5 flex items-center"><i class="fas fa-tools mr-3"></i>Materi: Alat Ukur Fisika</h2>
+        
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap mb-5 gap-2">
+          <button class="tab-button active" onclick="changeTab('panjang')">Alat Ukur Panjang</button>
+          <button class="tab-button" onclick="changeTab('massa')">Alat Ukur Massa</button>
+          <button class="tab-button" onclick="changeTab('waktu')">Alat Ukur Waktu</button>
+          <button class="tab-button" onclick="changeTab('suhu')">Alat Ukur Suhu</button>
+          <button class="tab-button" onclick="changeTab('lainnya')">Alat Ukur Lainnya</button>
+        </div>
+        
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="panjang">
+          <h3 class="text-xl font-semibold mb-3 category-title">Alat Ukur Panjang</h3>
+          <p class="mb-4">Alat ukur panjang digunakan untuk mengukur dimensi suatu benda. Berikut adalah beberapa alat ukur panjang beserta fungsinya:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-ruler-horizontal"></i></div>
+              <h4 class="font-semibold mb-2">Mistar/Penggaris</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur panjang benda dengan ketelitian hingga 1 mm.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran sehari-hari, menggambar, mengukur dimensi kecil.</p>
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-toolbox"></i></div>
+              <h4 class="font-semibold mb-2">Jangka Sorong</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur panjang, diameter luar, diameter dalam, dan kedalaman dengan ketelitian 0.1 mm.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran presisi dalam teknik mesin, percobaan fisika.</p>
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-cog"></i></div>
+              <h4 class="font-semibold mb-2">Mikrometer Sekrup</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur panjang dengan ketelitian sangat tinggi hingga 0.01 mm.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran ketebalan benda, diameter kawat, benda-benda kecil.</p>
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-ruler-combined"></i></div>
+              <h4 class="font-semibold mb-2">Meteran Roll</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur panjang dengan jangkauan hingga beberapa meter.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran bangunan, pengukuran jarak menengah.</p>
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-road"></i></div>
+              <h4 class="font-semibold mb-2">Odometer</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur jarak yang ditempuh oleh kendaraan.</p>
+              <p><strong>Kegunaan:</strong> Pada kendaraan bermotor, alat transportasi.</p>
+            </div>
+            
+            <div class="bg-blue-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-satellite"></i></div>
+              <h4 class="font-semibold mb-2">GPS</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur posisi dan jarak dengan akurasi tinggi menggunakan satelit.</p>
+              <p><strong>Kegunaan:</strong> Navigasi, pemetaan, survei.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="massa">
+          <h3 class="text-xl font-semibold mb-3 category-title">Alat Ukur Massa</h3>
+          <p class="mb-4">Alat ukur massa digunakan untuk menentukan massa suatu benda. Berikut adalah beberapa alat ukur massa beserta fungsinya:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-weight-hanging"></i></div>
+              <h4 class="font-semibold mb-2">Neraca Ohaus</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa benda dengan ketelitian tinggi.</p>
+              <p><strong>Kegunaan:</strong> Percobaan laboratorium, pengukuran massa presisi.</p>
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-balance-scale"></i></div>
+              <h4 class="font-semibold mb-2">Neraca Analitis</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa dengan ketelitian sangat tinggi (hingga 0.0001 g).</p>
+              <p><strong>Kegunaan:</strong> Laboratorium kimia, farmasi, penelitian.</p>
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-weight"></i></div>
+              <h4 class="font-semibold mb-2">Neraca Digital</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa dengan tampilan digital.</p>
+              <p><strong>Kegunaan:</strong> Laboratorium, industri, toko.</p>
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-user"></i></div>
+              <h4 class="font-semibold mb-2">Timbangan Badan</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa tubuh manusia.</p>
+              <p><strong>Kegunaan:</strong> Kesehatan, kebugaran, medis.</p>
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-truck"></i></div>
+              <h4 class="font-semibold mb-2">Timbangan Jarum</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa benda besar dengan sistem pegas.</p>
+              <p><strong>Kegunaan:</strong> Pasar, industri, gudang.</p>
+            </div>
+            
+            <div class="bg-green-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-dumbbell"></i></div>
+              <h4 class="font-semibold mb-2">Neraca Lengan</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur massa dengan sistem kesetimbangan lengan.</p>
+              <p><strong>Kegunaan:</strong> Laboratorium sekolah, pengukuran tradisional.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="waktu">
+          <h3 class="text-xl font-semibold mb-3 category-title">Alat Ukur Waktu</h3>
+          <p class="mb-4">Alat ukur waktu digunakan untuk mengukur interval atau durasi waktu. Berikut adalah beberapa alat ukur waktu beserta fungsinya:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-clock"></i></div>
+              <h4 class="font-semibold mb-2">Stopwatch</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur interval waktu dengan ketelitian hingga 0.01 detik.</p>
+              <p><strong>Kegunaan:</strong> Percobaan fisika, olahraga, aktivitas waktu singkat.</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-hourglass"></i></div>
+              <h4 class="font-semibold mb-2">Jam Pasir</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur interval waktu tertentu dengan prinsip gravitasi.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran waktu tradisional, permainan.</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-stopwatch"></i></div>
+              <h4 class="font-semibold mb-2">Chronometer</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur waktu dengan ketelitian sangat tinggi.</p>
+              <p><strong>Kegunaan:</strong> Navigasi laut, penelitian astronomi.</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-calendar-alt"></i></div>
+              <h4 class="font-semibold mb-2">Kalender</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur dan menandai hari, minggu, bulan, dan tahun.</p>
+              <p><strong>Kegunaan:</strong> Penjadwalan, perencanaan, sistem penanggalan.</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-atom"></i></div>
+              <h4 class="font-semibold mb-2">Jam Atom</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur waktu berdasarkan getaran atom dengan akurasi sangat tinggi.</p>
+              <p><strong>Kegunaan:</strong> Standar waktu internasional, sistem GPS, penelitian.</p>
+            </div>
+            
+            <div class="bg-yellow-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-sun"></i></div>
+              <h4 class="font-semibold mb-2">Jam Matahari</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur waktu berdasarkan posisi matahari.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran waktu tradisional, edukasi.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="suhu">
+          <h3 class="text-xl font-semibold mb-3 category-title">Alat Ukur Suhu</h3>
+          <p class="mb-4">Alat ukur suhu digunakan untuk mengukur derajat panas atau dinginnya suatu benda. Berikut adalah beberapa alat ukur suhu beserta fungsinya:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-thermometer-half"></i></div>
+              <h4 class="font-semibold mb-2">Termometer Air Raksa</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu berdasarkan pemuaian air raksa.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran suhu tubuh, suhu ruangan.</p>
+            </div>
+            
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-thermometer"></i></div>
+              <h4 class="font-semibold mb-2">Termometer Alkohol</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu berdasarkan pemuaian alkohol.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran suhu rendah, laboratorium.</p>
+            </div>
+            
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-temperature-high"></i></div>
+              <h4 class="font-semibold mb-2">Termometer Digital</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu dengan sensor elektronik dan tampilan digital.</p>
+              <p><strong>Kegunaan:</strong> Pengukuran suhu tubuh, industri, otomotif.</p>
+            </div>
+            
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-fire"></i></div>
+              <h4 class="font-semibold mb-2">Termometer Inframerah</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu tanpa kontak melalui radiasi inframerah.</p>
+              <p><strong>Kegunaan:</strong> Industri, medis, pengukuran suhu permukaan.</p>
+            </div>
+            
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-industry"></i></div>
+              <h4 class="font-semibold mb-2">Termokopel</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu sangat tinggi dengan prinsip listrik.</p>
+              <p><strong>Kegunaan:</strong> Industri, penelitian suhu ekstrem.</p>
+            </div>
+            
+            <div class="bg-red-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-snowflake"></i></div>
+              <h4 class="font-semibold mb-2">Termistor</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur suhu dengan perubahan resistansi listrik.</p>
+              <p><strong>Kegunaan:</strong> Elektronik, sistem kontrol suhu.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="lainnya">
+          <h3 class="text-xl font-semibold mb-3 category-title">Alat Ukur Lainnya</h3>
+          <p class="mb-4">Berbagai alat ukur lainnya yang digunakan dalam fisika dan kehidupan sehari-hari:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-tachometer-alt"></i></div>
+              <h4 class="font-semibold mb-2">Ampermeter</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur kuat arus listrik dalam rangkaian.</p>
+              <p><strong>Kegunaan:</strong> Elektronika, teknik listrik.</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-bolt"></i></div>
+              <h4 class="font-semibold mb-2">Voltmeter</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur beda potensial listrik.</p>
+              <p><strong>Kegunaan:</strong> Elektronika, teknik listrik.</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-resistance"></i></div>
+              <h4 class="font-semibold mb-2">Ohmmeter</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur hambatan listrik.</p>
+              <p><strong>Kegunaan:</strong> Elektronika, teknik listrik.</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+              <h4 class="font-semibold mb-2">Barometer</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur tekanan udara.</p>
+              <p><strong>Kegunaan:</strong> Meteorologi, prakiraan cuaca.</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-wind"></i></div>
+              <h4 class="font-semibold mb-2">Anemometer</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur kecepatan angin.</p>
+              <p><strong>Kegunaan:</strong> Meteorologi, aviation, environmental studies.</p>
+            </div>
+            
+            <div class="bg-purple-700/30 p-4 rounded-xl">
+              <div class="instrument-icon"><i class="fas fa-tint"></i></div>
+              <h4 class="font-semibold mb-2">Hygrometer</h4>
+              <p class="mb-2"><strong>Fungsi:</strong> Mengukur kelembaban udara.</p>
+              <p><strong>Kegunaan:</strong> Meteorologi, HVAC, industri.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cara Penggunaan (existing content) -->
+      <section id="penggunaan" class="hidden">
+        <h2 class="text-2xl font-bold mb-5 flex items-center"><i class="fas fa-clipboard-list mr-3"></i>Cara Penggunaan Alat Ukur</h2>
+        
+        <div class="bg-blue-700/30 p-5 rounded-xl mb-6">
+          <h3 class="text-lg font-semibold mb-3 flex items-center"><i class="fas fa-info-circle mr-2"></i>Petunjuk Umum</h3>
+          <p class="mb-3">Setiap alat ukur memiliki cara penggunaan yang spesifik. Berikut adalah panduan umum dan khusus untuk menggunakan berbagai alat ukur:</p>
+          <ul class="list-disc ml-5 space-y-2">
+            <li>Selalu periksa kondisi alat sebelum digunakan</li>
+            <li>Pastikan alat dalam keadaan kalibrasi yang tepat</li>
+            <li>Baca instruksi manual dengan seksama</li>
+            <li>Lakukan pengukuran dengan hati-hati dan teliti</li>
+            <li>Catat hasil pengukuran dengan benar</li>
+          </ul>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-green-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Cara Menggunakan Jangka Sorong</h3>
+            <ol class="list-decimal ml-5 space-y-2">
+              <li>Bersihkan benda yang akan diukur dan rahang jangka sorong</li>
+              <li>Longgarkan sekrup pengunci dan buka rahang</li>
+              <li>Letakkan benda antara rahang tetap dan rahang geser</li>
+              <li>Tutup rahang hingga menjepit benda dengan tepat</li>
+              <li>Kencangkan sekrup pengunci</li>
+              <li>Baca skala utama dan skala nonius</li>
+              <li>Hasil pengukuran = skala utama + (skala nonius × 0.1 mm)</li>
+            </ol>
+          </div>
+          
+          <div class="bg-green-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Cara Menggunakan Mikrometer Sekrup</h3>
+            <ol class="list-decimal ml-5 space-y-2">
+              <li>Bersihkan benda yang akan diukur dan permukaan mikrometer</li>
+              <li>Putar bidal (pemutar) hingga terbuka lebar</li>
+              <li>Letakkan benda antara landasan dan poros ukur</li>
+              <li>Putar bidal hingga menyentuh benda (jangan terlalu kencang)</li>
+              <li>Gunakan pemutar gesek untuk pengencangan yang tepat</li>
+              <li>Baca skala utama dan skala putar</li>
+              <li>Hasil pengukuran = skala utama + (skala putar × 0.01 mm)</li>
+            </ol>
+          </div>
+          
+          <div class="bg-green-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Cara Menggunakan Neraca Ohaus</h3>
+            <ol class="list-decimal ml-5 space-y-2">
+              <li>Pastikan neraca dalam kondisi seimbang (pointer di tengah)</li>
+              <li>Atur semua anting ke posisi nol</li>
+              <li>Letakkan benda di atas piringan neraca</li>
+              <li>Geser anting secara berurutan dari yang terbesar</li>
+              <li>Geser hingga pointer kembali seimbang di tengah</li>
+              <li>Baca nilai dari posisi anting pada lengan neraca</li>
+              <li>Jumlahkan semua pembacaan untuk mendapatkan massa benda</li>
+            </ol>
+          </div>
+          
+          <div class="bg-green-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Cara Menggunakan Termometer</h3>
+            <ol class="list-decimal ml-5 space-y-2">
+              <li>Bersihkan ujung termometer jika diperlukan</li>
+              <li>Pastikan cairan dalam termometer di bawah suhu yang diukur</li>
+              <li>Letakkan ujung termometer pada benda atau lingkungan yang diukur</li>
+              <li>Tunggu hingga cairan tidak lagi bergerak (sekitar 1-2 menit)</li>
+              <li>Baca skala pada ketinggian meniskus cairan</li>
+              <li>Untuk termometer digital, tunggu hingga angka stabil</li>
+              <li>Catat hasil pengukuran dengan satuan yang tepat</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galeri (existing content) -->
+      <section id="visual" class="hidden">
+        <h2 class="text-2xl font-bold mb-5 flex items-center"><i class="fas fa-images mr-3"></i>Galeri Alat Ukur</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-ruler-combined"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Jangka Sorong</h3>
+            <p class="mb-3">Alat ukur panjang dengan ketelitian 0.1 mm</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-toolbox text-6xl"></i>
+            </div>
+          </div>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-cog"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Mikrometer Sekrup</h3>
+            <p class="mb-3">Alat ukur panjang dengan ketelitian 0.01 mm</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-wrench text-6xl"></i>
+            </div>
+          </div>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-balance-scale"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Neraca Ohaus</h3>
+            <p class="mb-3">Alat ukur massa dengan ketelitian tinggi</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-weight-hanging text-6xl"></i>
+            </div>
+          </div>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-thermometer-half"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Termometer</h3>
+            <p class="mb-3">Alat ukur suhu dengan berbagai jenis</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-temperature-high text-6xl"></i>
+            </div>
+          </div>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-stopwatch"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Stopwatch</h3>
+            <p class="mb-3">Alat ukur waktu dengan ketelitian tinggi</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-clock text-6xl"></i>
+            </div>
+          </div>
+          
+          <div class="bg-purple-700/30 p-5 rounded-xl text-center">
+            <div class="instrument-icon text-5xl"><i class="fas fa-tachometer-alt"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Ampermeter</h3>
+            <p class="mb-3">Alat ukur kuat arus listrik</p>
+            <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center">
+              <i class="fas fa-bolt text-6xl"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips (existing content) -->
+      <section id="tips" class="hidden">
+        <h2 class="text-2xl font-bold mb-5 flex items-center"><i class="fas fa-lightbulb mr-3"></i>Tips & Trik Pengukuran</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-yellow-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Tips Umum Pengukuran</h3>
+            <ul class="list-disc ml-5 space-y-2">
+              <li>Selalu lakukan kalibrasi alat sebelum digunakan</li>
+              <li>Pilih alat ukur yang sesuai dengan tingkat ketelitian yang dibutuhkan</li>
+              <li>Perhatikan satuan yang digunakan dan konversi jika diperlukan</li>
+              <li>Lakukan pengukuran berulang untuk mengurangi kesalahan</li>
+              <li>Catat hasil pengukuran segera setelah dilakukan</li>
+              <li>Perhatikan kondisi lingkungan yang dapat mempengaruhi hasil pengukuran</li>
+            </ul>
+          </div>
+          
+          <div class="bg-yellow-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Kesalahan Umum dalam Pengukuran</h3>
+            <ul class="list-disc ml-5 space-y-2">
+              <li>Kesalahan paralaks (membaca skala dari sudut yang salah)</li>
+              <li>Alat tidak dikalibrasi dengan benar</li>
+              <li>Penggunaan alat yang tidak sesuai dengan fungsinya</li>
+              <li>Tidak memperhatikan ketelitian alat</li>
+              <li>Kesalahan dalam mencatat hasil pengukuran</li>
+              <li>Lingkungan yang tidak mendukung (suhu, getaran, dll)</li>
+            </ul>
+          </div>
+          
+          <div class="bg-yellow-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Pemeliharaan Alat Ukur</h3>
+            <ul class="list-disc ml-5 space-y-2">
+              <li>Bersihkan alat setelah digunakan</li>
+              <li>Simpan dalam tempat yang kering dan aman</li>
+              <li>Hindari dari benturan dan getaran</li>
+              <li>Lakukan kalibrasi berkala</li>
+              <li>Periksa kondisi alat secara rutin</li>
+              <li>Gunakan sesuai dengan petunjuk penggunaan</li>
+            </ul>
+          </div>
+          
+          <div class="bg-yellow-700/30 p-5 rounded-xl">
+            <h3 class="text-lg font-semibold mb-3">Fakta Menarik tentang Alat Ukur</h3>
+            <ul class="list-disc ml-5 space-y-2">
+              <li>Mikrometer sekrup dapat mengukur ketebalan rambut manusia</li>
+              <li>Jam atom sangat akurat hingga hanya meleset 1 detik dalam 100 juta tahun</li>
+              <li>Jangka sorong ditemukan oleh Joseph R. Brown pada tahun 1851</li>
+              <li>Termometer pertama dibuat oleh Galileo Galilei pada tahun 1593</li>
+              <li>Standar meter awalnya didefinisikan sebagai sepersepuluh juta dari jarak kutub ke khatulistiwa</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-sm opacity-75 mt-10">
+      <p>© 2023 Fisika Interaktif - Sumber Belajar Besaran Fisika & Alat Ukur</p>
+    </footer>
+  </div>
+
+  <script>
+    // Navigasi halaman
+    function showPage(page) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(page).classList.remove('hidden');
+    }
+
+    // Fungsi untuk mengganti tab
+    function changeTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', function() {
+      // Tampilkan halaman besaran pertama kali
+      showPage('besaran');
+    });
+  </script>
+</body>
+</html>
